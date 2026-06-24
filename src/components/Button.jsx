@@ -1,6 +1,9 @@
 const Button = ({ handleClick, color,children }) => {
   const colorStyle = {
-    success: "bg-red-500",
+    success: "bg-green-500",
+    primary:"bg-blue-500",
+    warning:"bg-yellow-500",
+    danger:"bg-red-500",
     info: "bg-green-700",
   };
 
