@@ -1,12 +1,13 @@
-import Button from "./components/Button";
+
+import PlayWithButton from "./components/PlayWithButton";
 
 function App() {
-  const handleClick = () => console.log("clicked");
-  const children="please click";
+  
+  
 
   return (
     <>
-      <Button handleClick={handleClick} color='info'>please click me</Button>
+      <PlayWithButton />
     </>
   );
 }
