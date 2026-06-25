@@ -1,6 +1,6 @@
+import Skills from "./components/Skills";
 
-import Person from "./components/Person";
-// import PlayWithButton from "./components/PlayWithButton";
+
 
 function App() {
   
@@ -8,8 +8,7 @@ function App() {
 
   return (
     <>
-      {/* <PlayWithButton /> */}
-      <Person />
+      <Skills />
     </>
   );
 }
