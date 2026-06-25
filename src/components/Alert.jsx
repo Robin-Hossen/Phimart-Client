@@ -1,6 +1,7 @@
 
-import { CircleX } from 'lucide-react';
+import { CircleX } from 'lucide-react';//React Icons ar jonne use kora hoise
 
+// eslint-disable-next-line react/prop-types
 const Alert = ({ color, children, onClose }) => {
   const alertStyle = {
     success: "bg-green-500 text-white border-green-500",
