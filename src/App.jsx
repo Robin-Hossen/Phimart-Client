@@ -1,10 +1,9 @@
-import APIFetch from "./components/APIFetch";
-
+import Form from "./components/Form";
 
 const App = () => {
   return (
     <div>
-      <APIFetch />
+      <Form />
     </div>
   );
 };
