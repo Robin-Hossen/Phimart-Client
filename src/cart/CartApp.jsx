@@ -6,10 +6,7 @@ import { useForm } from "react-hook-form";
 const CartApp = () => {
     const {register,handleSubmit,formState:{errors}}=useForm();
     const [cart,setcart]=useState([]);
-    // const cart=[
-    //     {name:"Laptop",price:250000},
-    //     {name:"Mobile",price:1000010},
-    // ];
+
 
     //Add Item
     const addItem=(data)=>{
@@ -26,7 +23,19 @@ const CartApp = () => {
             setcart([...cart,{name:data.name,price:data.price,quantity:1}])
 
         }
-    }
+    };
+    //Increase Quantity
+    const increaseQuantity=(name)=>{
+        setcart(cart.map(item=>item.name==name?{...item,quantity:item.quantity+1}:item));
+    };
+    //DEcrease Quantity
+    const decreaseQuantity=(name)=>{
+        setcart(cart.map(item=>item.name==name?{...item,quantity:item.quantity-1}:item));
+    };
+    //Remove Item from cart
+    const RemoveItem=(name)=>{
+        setcart(cart.filter((item)=>item.name !=name))
+    };
     return (
         <div className="w-2/3 mt-4 mx-auto bg-amber-100 rounded-lg p-6 shadow-amber-300">
             {/* Cart Item form  */}
@@ -47,11 +56,11 @@ const CartApp = () => {
                             <p>{item.name}</p>
                             <p>{(item.price*item.quantity).toFixed(2)}</p>
                             <div className="flex items-center gap-2">
-                                <button className="bg-green-500 rounded-sm text-white px-2 py-1">+</button>
+                                <button onClick={()=>increaseQuantity(item.name)} className="bg-green-500 rounded-sm text-white px-2 py-1">+</button>
                                 <span>{item.quantity}</span>
-                                <button className="bg-red-500 rounded-sm text-white px-2 py-1">-</button>
+                                <button onClick={()=>decreaseQuantity(item.name)} className="bg-red-500 rounded-sm text-white px-2 py-1">-</button>
                             </div>
-                            <button><Trash2/></button>
+                            <button onClick={()=>RemoveItem(item.name)}><Trash2/></button>
                         </div>
                     ))}
                     {/* total price  */}
