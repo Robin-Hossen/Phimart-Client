@@ -1,9 +1,10 @@
-import Form from "./components/Form";
+import FormState from "./components/FormState";
+
 
 const App = () => {
   return (
     <div>
-      <Form />
+      <FormState />
     </div>
   );
 };
