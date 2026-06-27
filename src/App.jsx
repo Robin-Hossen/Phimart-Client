@@ -1,11 +1,12 @@
+import CartApp from "./cart/CartApp";
 
-import HookForm from "./components/HookForm";
+
 
 
 const App = () => {
   return (
     <div>
-     <HookForm />
+      <CartApp />
     </div>
   );
 };

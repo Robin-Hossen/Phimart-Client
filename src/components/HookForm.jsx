@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 
 
 const HookForm = () => {
-    const {register,handleSubmit} = useForm();
+    const {register,handleSubmit,formState:{errors}} = useForm();
     const onSubmit=(data)=>console.log(data)
     
     
@@ -15,12 +15,14 @@ const HookForm = () => {
                             Name:
                     </label>
                     <input {...register("name",{required:true})}id="name" type="text"className="w-full px-3 py-2 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-md"/>
+                    {errors.name && <span>This field is required</span>}
                 </div>
                 <div className="mb-3">
                     <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="age">
                             Age:
                     </label>
                     <input {...register("age",{required:true})} id="age"type="number" className="w-full px-3 py-2 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-md"/>
+                    {errors.age && <span>This field is required</span>}
                 </div>
                 <button className="px-3 py-2 text-white bg-blue-500 rounded-md">Submit</button>
             </form>
