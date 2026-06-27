@@ -30,12 +30,20 @@ const CartApp = () => {
     };
     //DEcrease Quantity
     const decreaseQuantity=(name)=>{
-        setcart(cart.map(item=>item.name==name?{...item,quantity:item.quantity-1}:item));
+        setcart(cart.map(item=>item.name==name?
+            {...item,quantity:item.quantity-1}:item).filter(
+                    (item)=>item.quantity>0
+                )
+        );
     };
     //Remove Item from cart
     const RemoveItem=(name)=>{
         setcart(cart.filter((item)=>item.name !=name))
     };
+    //Calculate Total Price
+    const totalPrice=cart.reduce(
+        (total,item)=>total + item.price*item.quantity,0
+    );
     return (
         <div className="w-2/3 mt-4 mx-auto bg-amber-100 rounded-lg p-6 shadow-amber-300">
             {/* Cart Item form  */}
@@ -64,7 +72,7 @@ const CartApp = () => {
                         </div>
                     ))}
                     {/* total price  */}
-                    <div className="mt-4 text-lg font-bold">Total: 100</div>
+                    <div className="mt-4 text-lg font-bold">Total: ${totalPrice.toFixed(2)}</div>
                 </div>
             ):(
                 <p>No cart item</p>
