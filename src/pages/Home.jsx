@@ -1,9 +1,10 @@
+import HeroCarousel from "../components/Carousel/HeroCarousel";
 
 
 const home = () => {
     return (
         <div>
-            <h1>This is the Home page</h1>
+           <HeroCarousel />
         </div>
     );
 };
