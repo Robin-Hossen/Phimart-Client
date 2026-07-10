@@ -1,18 +1,26 @@
 import { useEffect,useState } from 'react';
-import axios from 'axios';
 import ProductItem from './ProductItem';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import ErrorAlert from '../ErrorAlert';
+import apiClient from '../../services/api-client';
 
 const Products = () => {
 
     const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
 
     useEffect(() => {
-    axios
-    .get('http://127.0.0.1:8000/api/v1/products')
-    .then((response) => setProducts(response.data.results));
-}, []);
+        setLoading(true);
+        apiClient
+            .get('/products')
+            .then((response) => setProducts(response.data.results))
+            .catch((error) => setError(error.message))
+            .finally(() => setLoading(false));
+    }, []);
     return (
         <section className="mx-auto py-16 bg-gray-50">
             <div className=" flex justify-between items-center px-4 md:px-8">
@@ -21,12 +29,23 @@ const Products = () => {
                     View All
                 </a>
             </div>
+            {/* Spinner */}
+            {loading && (
+                <div className="flex justify-center items-center py-10">
+                    <span className="loading loading-spinner text-secondary loading-xl text-center "></span>
+                </div>
+            )}
+
+            {/* Error Message */}
+            {error && <ErrorAlert  error={error} />}
+
             {/* Product Slider */}
-            <Swiper
-                modules={[Navigation]}
-                spaceBetween={10}
-                slidesPerView={1}
-                breakpoints={{
+            {!loading && !error && products.length > 0 && (
+                <Swiper
+                    modules={[Navigation]}
+                    spaceBetween={10}
+                    slidesPerView={1}
+                    breakpoints={{
                     640: {
                         slidesPerView: 2,
                     },
@@ -47,6 +66,12 @@ const Products = () => {
                 ))}
 
             </Swiper>
+            )}
+            {!loading && !error && products.length === 0 && (
+                <div className="flex justify-center items-center py-10">
+                    <p className="text-gray-500 text-lg">No products available.</p>
+                </div>
+            )}
         </section>
     );
 };
