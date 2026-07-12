@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import apiClient from "../../services/api-client";
+import apiClient from "../../../services/api-client";
 import CategoryItem from "../Categories/CategoriesItem";
 
 const Categories = () => {

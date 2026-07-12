@@ -1,6 +1,6 @@
 
-import banner_Img from "../../assets/images/banner-image-bg-1.jpg";
-import bannerImg from "../../assets/images/banner-image3.png";
+import banner_Img from "../../../assets/images/banner-image-bg-1.jpg";
+import bannerImg from "../../../assets/images/banner-image3.png";
 import DiscountTimer from "./DiscountTimer";
 //dynamic discount section component
 const DiscountSection = () => {

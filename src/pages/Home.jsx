@@ -1,8 +1,8 @@
-import HeroCarousel from "../components/Carousel/HeroCarousel";
-import Categories from "../components/Categories/Categories";
+import HeroCarousel from "../components/Home/Carousel/HeroCarousel";
+import Categories from "../components/Home/Categories/Categories";
 
-import DiscountSection from "../components/Discount/DiscountSection";
-import Features from "../components/Features";
+import DiscountSection from "../components/Home/Discount/DiscountSection";
+import Features from "../components/Home/Features";
 import Products from "../components/Products/Products";
 
 

@@ -1,5 +1,5 @@
 
-import banner_image_bg from "../../assets/images/banner_image_bg.jpg";
+import banner_image_bg from "../../../assets/images/banner_image_bg.jpg";
 //dynamic carousel slide component
 const CarouselSlide = ({title,subtitle,image}) => {
     return (
