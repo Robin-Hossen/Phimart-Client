@@ -16,21 +16,36 @@ const ShopPage = () => {
     useEffect(() => {
         fetchProducts();
     
-    },[]);
+    },[currentPage]);
 
-    const fetchProducts=()=>{
+    // const fetchProducts=()=>{
+    //     setLoading(true);
+    //     apiClient.get(`/products/?page=${currentPage}`)
+    //     .then((response)=>{
+    //         console.log(response.data);
+    //         setProducts(response.data.results); 
+    //         setTotalPages(Math.ceil(response.data.count / response.data.results.length));
+    //     })
+    //     .catch((error)=>console.log(error))
+    //     .finally(() => setLoading(false));
+
+    // };
+
+    const fetchProducts = async () => {
         setLoading(true);
-        apiClient.get("/products")
-        .then((response)=>{
-            setProducts(response.data.results); 
-            setTotalPages(Math.ceil(response.data.count / response.data.results.length));
-        })
-        .catch((error)=>console.log(error))
-        .finally(() => setLoading(false));
-
+        try {
+            const response = await apiClient.get(`/products/?page=${currentPage}`);
+            const data = await response.data;
+            
+            setProducts(data.results);
+            setTotalPages(Math.ceil(data.count /data.results.length));
+        } catch (error) {
+            console.error(error);
+        } finally {
+            setLoading(false);
+        }
     };
 
-   
     return (
         <div>
             <ProductList products={products} loading={loading} />
