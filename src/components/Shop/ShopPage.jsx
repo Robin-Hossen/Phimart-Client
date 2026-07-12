@@ -2,23 +2,39 @@ import { useState,useEffect } from "react";
 import apiClient from "../../services/api-client";
 
 import ProductList from "./ProductList";
+import Pagination from "./Pagination";
 
 
 const ShopPage = () => {
 
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [totalPages, setTotalPages] = useState(0);
+    const [currentPage, setCurrentPage] = useState(1);
+    
+    
     useEffect(() => {
-        setLoading(true);
-        apiClient.get("/products")
-        .then((response)=>setProducts(response.data.results))
-        .catch((error)=>console.log(error))
-        .finally(() => setLoading(false));
+        fetchProducts();
     
     },[]);
+
+    const fetchProducts=()=>{
+        setLoading(true);
+        apiClient.get("/products")
+        .then((response)=>{
+            setProducts(response.data.results); 
+            setTotalPages(Math.ceil(response.data.count / response.data.results.length));
+        })
+        .catch((error)=>console.log(error))
+        .finally(() => setLoading(false));
+
+    };
+
+   
     return (
         <div>
             <ProductList products={products} loading={loading} />
+            <Pagination totalPages={totalPages} currentPage={currentPage} onPageChange={setCurrentPage} />
         </div>
     );
 };
