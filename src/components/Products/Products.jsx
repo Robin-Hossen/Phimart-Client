@@ -22,8 +22,9 @@ const Products = () => {
             .finally(() => setLoading(false));
     }, []);
     return (
-        <section className="mx-auto py-16 bg-gray-50">
-            <div className=" flex justify-between items-center px-4 md:px-8">
+        <section className=" bg-gray-50">
+           <div className="py-16  px-4 max-w-7xl mx-auto">
+             <div className=" flex justify-between items-center px-4 md:px-8">
                 <h2 className="text-3xl md:text-4xl font-bold">Trending Products</h2>
                 <a href="#" className="text-blue-500 hover:underline">
                     View All
@@ -72,6 +73,7 @@ const Products = () => {
                     <p className="text-gray-500 text-lg">No products available.</p>
                 </div>
             )}
+           </div>
         </section>
     );
 };
