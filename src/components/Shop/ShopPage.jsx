@@ -13,8 +13,9 @@ const ShopPage = () => {
     const [priceRange,setPriceRange]=useState([0,1000]);
     const [selectedCategory,setSelectedCategory]=useState("");
     const [searchQuery,setsearchQuery]=useState("");
+    const [sortOrderByPrice,setsortOrderByPrice]=useState("")
 
-    const {products,loading,totalPages}=useFetchProduct(currentPage,priceRange,selectedCategory,searchQuery);
+    const {products,loading,totalPages}=useFetchProduct(currentPage,priceRange,selectedCategory,searchQuery,sortOrderByPrice);
 
 
     const categories=useFetchCategories();
@@ -39,6 +40,8 @@ const ShopPage = () => {
             handleCategoryChange={setSelectedCategory}
             searchQuery={searchQuery}
             handleSearchQuery={setsearchQuery}
+            sortOrderByPrice={sortOrderByPrice}
+            handleSortOrderByPrice={setsortOrderByPrice}
             />
             <ProductList products={products} loading={loading} />
             <Pagination totalPages={totalPages} currentPage={currentPage} onPageChange={setCurrentPage} />

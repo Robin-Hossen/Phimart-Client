@@ -6,7 +6,9 @@ const FilterSection = ({
             selectedCategory,
             handleCategoryChange,
             searchQuery,
-            handleSearchQuery
+            handleSearchQuery,
+            sortOrderByPrice,
+            handleSortOrderByPrice
         }) => {
 
     return (
@@ -82,17 +84,21 @@ const FilterSection = ({
                 onChange={(e)=>handleSearchQuery(e.target.value)}
                 placeholder="Search books..." 
                 className="w-full p-2 rounded-md"
-                 />
+                />
             </div>
 
             {/* Sorting */}
 
             <div className="bg-white p-4 rounded-lg shadow">
                 <label className="block text-sm font-medium text-gray-700 mb-2">Sort By Price</label>
-                <select className="w-full p-2 border rounded-md">
+                <select 
+                className="w-full p-2 border rounded-md" 
+                value={sortOrderByPrice} 
+                onChange={(e)=>handleSortOrderByPrice(e.target.value)
+                }>
                     <option value="">Default</option>
-                    <option value="asc">Price: Low to High</option>
-                    <option value="desc">Price: High to Low</option>
+                    <option value="price">Price: Low to High</option>
+                    <option value="-price">Price: High to Low</option>
                 </select>
             </div>
 
