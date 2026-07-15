@@ -56,6 +56,10 @@ const useAuth=()=>{
         setErrorMsg("");
         try{
             await apiClient.post("auth/user/",userData);
+            return{
+                success:true,
+                message:"Registration successfull. Redirecting...",
+            }
         }catch(error){
             if(error.response && error.response.data){
                 const errorMessage= Object.values(error.response.data).flat().join("\n");
@@ -68,7 +72,18 @@ const useAuth=()=>{
         }
     };
 
-    return{user,errorMsg,loginUser,registerUser};
+
+    //logout user
+
+    const logoutUser=()=>{
+        setAuthTokens(null);
+        setUser(null);
+        localStorage.removeItem("authTokens");
+
+    }
+    
+
+    return{user,errorMsg,loginUser,registerUser,logoutUser};
 
 };
 export default useAuth;

@@ -1,5 +1,5 @@
 import { useForm } from "react-hook-form";
-import { Link } from "react-router";
+import { Link ,useNavigate} from "react-router";
 import useAuthContext from "../hooks/useAuthContext";
 import ErroAlert from "../components/ErroAlert";
 import { useState } from "react";
@@ -7,6 +7,7 @@ import { useState } from "react";
 const Register = () => {
   const { registerUser, errorMsg } = useAuthContext();
   const [successMsg, setSuccessMsg] = useState("");
+  const navigate = useNavigate();
 
   const {
     register,
@@ -22,7 +23,8 @@ const Register = () => {
       console.log(response);
       if (response.success) {
         setSuccessMsg(response.message);
-        // setTimeout(() => navigate("/login"), 3000);
+       
+         setTimeout(() => navigate("/login"), 3000);
       }
     } catch (error) {
       console.log("Registration failed", error);
