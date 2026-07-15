@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router";
 import useAuthContext from "../hooks/useAuthContext";
 import ErrorAlert from "../components/ErrorAlert";
+import { useState } from "react";
 
 const Login = () => {
 
@@ -14,14 +15,18 @@ const Login = () => {
 
   const navigate=useNavigate();
   
-  const {user,errorMsg,loginUser}=useAuthContext();
+  const {errorMsg,loginUser}=useAuthContext();
+  const [loading,setLoading]=useState(false);
   
   const onSubmit= async (data)=>{
+    setLoading(true);
     try{
       await loginUser(data);
     navigate("/dashboard");
     }catch(error){
       console.log("login failed",error);
+    }finally{
+      setLoading(false);
     }
   }
  
@@ -71,7 +76,11 @@ const Login = () => {
               )}
             </div>
 
-            <button type="submit" className="btn btn-primary w-full">Login</button>
+            <button type="submit" 
+            className="btn btn-primary w-full" disabled={loading}
+            >
+              {loading ? "loggin In...":"Login"}
+            </button>
           </form>
 
           <div className="text-center mt-4">
