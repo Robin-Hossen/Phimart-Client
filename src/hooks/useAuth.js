@@ -50,7 +50,18 @@ const useAuth=()=>{
 
     };
 
-    return{user,errorMsg,loginUser};
+    //Register user
+
+    const registerUser=async (userData)=>{
+        setErrorMsg("");
+        try{
+            await apiClient.post("auth/user/",userData);
+        }catch(error){
+            console.log(error.response.data);
+        }
+    }
+
+    return{user,errorMsg,loginUser,registerUser};
 
 };
 export default useAuth;
