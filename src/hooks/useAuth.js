@@ -23,7 +23,7 @@ const useAuth=()=>{
     //Fetch  user profile
     const fetchUserProfile=async()=>{
         try{
-            const response= await apiClient.get("auth/users/me",{
+            const response= await apiClient.get("/auth/users/me",{
                 headers:{Authorization: `JWT ${authTokens?.access}`},
             });
                 setUser(response.data)
@@ -55,10 +55,10 @@ const useAuth=()=>{
     const registerUser=async (userData)=>{
         setErrorMsg("");
         try{
-            await apiClient.post("auth/user/",userData);
+            await apiClient.post("/auth/users/",userData);
             return{
                 success:true,
-                message:"Registration successfull. Redirecting...",
+                message:"Registration successfull.Check your email to activate your account.",
             }
         }catch(error){
             if(error.response && error.response.data){
