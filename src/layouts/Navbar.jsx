@@ -3,7 +3,7 @@ import useAuthContext from "../hooks/useAuthContext";
 
 
 const Navbar = () => {
-    const {user}=useAuthContext
+    const {user}=useAuthContext();
     return (
        <div className="navbar bg-base-100 shadow-sm">
   <div className="navbar-start">
