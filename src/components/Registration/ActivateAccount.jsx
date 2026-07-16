@@ -47,7 +47,7 @@ const ActivateAccount = () => {
             <span>{message}</span>
           </div>
         )}
-        {error && <ErroAlert error={error} />}
+        {error && <ErrorAlert error={error} />}
       </div>
     </div>
   );
