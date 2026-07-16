@@ -8,6 +8,7 @@ import Register from "../pages/Register";
 import Dashboard from "../pages/Dashboard";
 import PrivateRoute from "../components/PrivateRoute";
 import ActivateAccount from "../components/Registration/ActivateAccount";
+import DashboardLayout from "../layouts/DashboardLayout";
 
 
 const AppRoutes = () => {
@@ -23,13 +24,20 @@ const AppRoutes = () => {
                 <Route path="activate/:uid/:token" element={<ActivateAccount />}/>
             
             </Route>
-            <Route path="dashboard"
-                    element={
-                        <PrivateRoute>
-                            <Dashboard/>
-                        </PrivateRoute>
-                    }
-                />   
+            
+            <Route 
+                path="dashboard"
+                element={
+                    <PrivateRoute>
+                        <DashboardLayout/>
+                    </PrivateRoute>
+                }
+            >
+                <Route index element={<Dashboard/>}/>
+            </Route>
+
+
+        
         </Routes>
     );
 };
