@@ -2,11 +2,12 @@ import { useState } from "react";
 import ProfileForm from "../components/Dashboard/Profile/ProfileForm";
 import { useForm } from "react-hook-form";
 import ProfileButton from "../components/Dashboard/Profile/ProfileButton";
+import PasswordChangeForm from "../components/Dashboard/Profile/PasswordChangeForm";
 
 
 const Profile = () => {
     const [isEditing,setIsEditing]=useState(false);
-    const {register,formState:{errors},}=useForm();
+    const {register,watch,formState:{errors},}=useForm();
     return (
         <div className="card w-full max-w-2xl mx-auto bg-base-100 shadow-xl">
             <div className="card-body">
@@ -14,6 +15,7 @@ const Profile = () => {
 
                 <form>
                     <ProfileForm register={register} errors={errors} isEditing={isEditing} />
+                    <PasswordChangeForm errors={errors} register={register} isEditing={isEditing} watch={watch} />
                     <ProfileButton isEditing={isEditing} setIsEditing={setIsEditing} />
                 </form>
             </div>
