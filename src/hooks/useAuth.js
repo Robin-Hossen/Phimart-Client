@@ -20,6 +20,19 @@ const useAuth=()=>{
         if (authTokens) fetchUserProfile();
     },[authTokens]);
 
+    //handle Api Erorr
+    const handleAPIError=(error,defaultMessage="Something Went Wrong! Try again")=>{
+        if(error.response && error.response.data){
+                const errorMessage= Object.values(error.response.data).flat().join("\n");
+            setErrorMsg(errorMessage);
+            return{success:false, message :errorMessage};
+            }
+            setErrorMsg(defaultMessage);
+            return{success:false, message : defaultMessage};
+            
+    }
+
+
     //Fetch  user profile
     const fetchUserProfile=async()=>{
         try{
@@ -37,12 +50,23 @@ const useAuth=()=>{
     const updateUserProfile=async(data)=>{
         setErrorMsg("");
         try{
-            apiClient.put("/auth/users/me",data,{headers:{Authorization: `JWT ${authTokens?.access}`,},
+            await apiClient.put("/auth/users/me",data,{headers:{Authorization: `JWT ${authTokens?.access}`,},
         });
     }catch(error){
-        console.log(error);
+        return handleAPIError(error);
     }
-}
+};
+
+    // Password Change
+     const changePassword=async(data)=>{
+        setErrorMsg("");
+        try{
+            await apiClient.post("/auth/users/set_password/",data,{headers:{Authorization: `JWT ${authTokens?.access}`,},});
+           
+        }catch(error){
+            return handleAPIError(error);
+        }
+    };
 
     //login User
     const loginUser=async (userData)=>{
@@ -72,13 +96,7 @@ const useAuth=()=>{
                 message:"Registration successfull.Check your email to activate your account.",
             }
         }catch(error){
-            if(error.response && error.response.data){
-                const errorMessage= Object.values(error.response.data).flat().join("\n");
-            setErrorMsg(errorMessage);
-            return{success:false, message :errorMessage};
-            }
-            setErrorMsg("Registration failed. Please try again...");
-            return{success:false, message : "Registration failed. Please try again..."};
+            return handleAPIError(error,"Registration Failed! Try Again");
             
         }
     };
@@ -94,7 +112,7 @@ const useAuth=()=>{
     }
     
 
-    return{user,errorMsg,loginUser,registerUser,logoutUser,updateUserProfile};
+    return{user,errorMsg,loginUser,registerUser,logoutUser,updateUserProfile,changePassword};
 
 };
 export default useAuth;
