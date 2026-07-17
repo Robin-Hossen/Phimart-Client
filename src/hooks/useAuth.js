@@ -33,6 +33,17 @@ const useAuth=()=>{
         }
     };
 
+    //Update User Profile
+    const updateUserProfile=async(data)=>{
+        setErrorMsg("");
+        try{
+            apiClient.put("/auth/users/me",data,{headers:{Authorization: `JWT ${authTokens?.access}`,},
+        });
+    }catch(error){
+        console.log(error);
+    }
+}
+
     //login User
     const loginUser=async (userData)=>{
 
@@ -83,7 +94,7 @@ const useAuth=()=>{
     }
     
 
-    return{user,errorMsg,loginUser,registerUser,logoutUser};
+    return{user,errorMsg,loginUser,registerUser,logoutUser,updateUserProfile};
 
 };
 export default useAuth;
