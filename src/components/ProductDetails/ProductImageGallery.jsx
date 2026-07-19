@@ -11,7 +11,7 @@ import defaultImage from "../../assets/default_product.jpg";
 const ProductImageGallary = ({images,ProductName}) => {
     const [thumsSwiper]=useState(null);
 
-    const displayImages=images.length>0?images:[defaultImage]
+    const displayImages=images.length>0?images:[{image:defaultImage}];
     return (
         <div className='rounded-lg boeder overflow-hidden'>
             <Swiper
@@ -22,7 +22,10 @@ const ProductImageGallary = ({images,ProductName}) => {
             >
                 {displayImages.map((imageObj,index)=>(
                     <SwiperSlide key={index}>
-                        <img src={imageObj.image} alt={ProductName} className='h-full object-contain'/>
+                        <div className='aspect-square bg-base-100'>
+                            <img src={imageObj.image} alt={ProductName} className='h-full object-contain'/>
+
+                        </div>
                     </SwiperSlide>
                 ))}
             </Swiper>
