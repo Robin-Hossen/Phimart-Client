@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { FaShoppingCart } from "react-icons/fa";
+import { FaCheck, FaShoppingCart } from "react-icons/fa";
 import { FaMinus, FaPlus } from "react-icons/fa6";
 
 
 const AddToCartButton = ({product}) => {
     const [quantity,setQuantity]=useState(1);
+    const [isAdding,setIsAdding]=useState(false);
+    const [isAdded,setIsAdded]=useState(false);
 
     const decreaseQuantity=()=>{
         if(quantity>1){
@@ -15,6 +17,18 @@ const AddToCartButton = ({product}) => {
         if(quantity<product.stock){
             setQuantity(quantity+1);
         }
+    };
+
+    const addToCart=()=>{
+        //simulate API Call
+        setIsAdding(true);
+        setTimeout(()=>{
+            setIsAdding(false);
+            setIsAdded(true)
+            setTimeout(()=>{
+                setIsAdded(false);
+            },2000);
+        },1000)
     };
     return (
         <div className="space-y-4">
@@ -32,11 +46,25 @@ const AddToCartButton = ({product}) => {
                     <FaPlus className="h-4 w-4" />
                 </button>
             </div>
-            <button className=" btn btn-primary w-full">
-                <span className=" flex items-center">
-                <FaShoppingCart className="mr-2 h-4 w-4"/>
-                Add To Cart
-                </span>
+            <button className=" btn btn-primary w-full" onClick={addToCart} disabled={isAdded|| isAdding || product.stock==0}>
+                {isAdding?(
+                    <span className=" flex items-center">
+                        <span className="loading loading-spinner loading-sm">
+                        </span>
+                        Adding...
+                    </span>
+                ):isAdded?(
+                    <span className=" flex items-center">
+                    <FaCheck className="mr-2 h-4 w-4"/>
+                        Added To Cart
+                    </span>
+                ):(
+                    <span className=" flex items-center">
+                        <FaShoppingCart className="mr-2 h-4 w-4"/>
+                        Add To Cart
+                    </span>
+                )}
+                
             </button>
         </div>
     );
