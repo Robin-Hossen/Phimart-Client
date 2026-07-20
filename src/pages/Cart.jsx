@@ -5,7 +5,7 @@ import CartItemList from "../components/Cart/CartItemList";
 
 
 const Cart = () => {
-    const {cart,loading,createOrGetCart,updateCartItemQuantity}=useCartContext();
+    const {cart,loading,createOrGetCart,updateCartItemQuantity,deleteCartItems}=useCartContext();
     const [localCart,setLocalCart]=useState(cart);
 
     useEffect(()=>{
@@ -19,7 +19,7 @@ const Cart = () => {
 
 
     const handleUpdateQuantity=async (itemId,newQuantity)=>{
-
+        const preLocalCartCopy=localCart;//store a copy of localCart
         setLocalCart((preLocalCart)=>({
             ...preLocalCart,
             items:preLocalCart.items.map((item)=>
@@ -30,8 +30,21 @@ const Cart = () => {
             await updateCartItemQuantity(itemId,newQuantity);
         }catch(error){
             console.log(error);
+            setLocalCart(preLocalCartCopy);//Rollback to previous state if API fails
         }
     };
+
+    const handleRemoveItem=async(itemId)=>{
+        setLocalCart((prevLocalCart)=>({
+            ...prevLocalCart,
+            items:prevLocalCart.items.filter((item)=>item.id!=itemId),
+        }));
+        try{
+            await deleteCartItems(itemId);
+        }catch(error){
+            console.log(error)
+        }
+    }
 
     if(loading) return <p>loading...</p>
     if (!localCart) return <p>No cart found</p>
@@ -40,7 +53,7 @@ const Cart = () => {
         <div className="flex justify-between">
             <div >
                 <Suspense fallback={<p>loading...</p>}>
-                    <CartItemList items={localCart.items} handleUpdateQuantity={handleUpdateQuantity}/>
+                    <CartItemList items={localCart.items} handleUpdateQuantity={handleUpdateQuantity} handleRemoveItem={handleRemoveItem}/>
 
                 </Suspense>
             </div>

@@ -16,7 +16,7 @@ const useCart = () => {
             setLoading(true);
         try{
             console.log(authToken);
-            const response =await authApiClient.post("/carts/");
+            const response =await authApiClient.post(`/carts/`);
             if(!cartId){
                 localStorage.setItem("cartId",response.data.id);
                 setCartId(response.data.id);
@@ -54,7 +54,19 @@ const useCart = () => {
         }
     },[cartId]
    );
-    return {loading,cart,createOrGetCart,AddCartItems,updateCartItemQuantity};
+
+
+   //delete cart items
+   const deleteCartItems=useCallback(async(itemId)=>{
+    try{
+        await authApiClient.delete(`/carts/${cartId}/items/${itemId}/`)
+    }catch(error){
+        console.log(error);
+    }
+   },[cartId]);
+
+
+    return {loading,cart,createOrGetCart,AddCartItems,updateCartItemQuantity,deleteCartItems};
 };
 
 export default useCart;
