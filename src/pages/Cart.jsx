@@ -5,9 +5,10 @@ import useCartContext from "../hooks/useCartContext";
 
 const Cart = () => {
     const {cart,createOrGetCart}=useCartContext();
+    
     useEffect(()=>{
         createOrGetCart();
-    },[]);
+    },[createOrGetCart]);
 
     return (
         <div>
