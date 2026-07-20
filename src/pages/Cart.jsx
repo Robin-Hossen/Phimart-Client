@@ -4,14 +4,14 @@ import useCartContext from "../hooks/useCartContext";
 
 
 const Cart = () => {
-    const {createCart}=useCartContext();
+    const {cart,createOrGetCart}=useCartContext();
     useEffect(()=>{
-        createCart();
+        createOrGetCart();
     },[]);
 
     return (
         <div>
-            this is cart page
+            {JSON.stringify(cart)}
         </div>
     );
 };

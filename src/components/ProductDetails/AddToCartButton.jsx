@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { FaCheck, FaShoppingCart } from "react-icons/fa";
 import { FaMinus, FaPlus } from "react-icons/fa6";
+import useCartContext from "../../hooks/useCartContext";
 
 
 const AddToCartButton = ({product}) => {
     const [quantity,setQuantity]=useState(1);
     const [isAdding,setIsAdding]=useState(false);
     const [isAdded,setIsAdded]=useState(false);
+    const {AddCartItems}=useCartContext();
 
     const decreaseQuantity=()=>{
         if(quantity>1){
@@ -19,16 +21,26 @@ const AddToCartButton = ({product}) => {
         }
     };
 
-    const addToCart=()=>{
-        //simulate API Call
+    const addToCart=async()=>{
         setIsAdding(true);
-        setTimeout(()=>{
+        try{
+            await AddCartItems(product.id,quantity);
+            setIsAdded(true);
             setIsAdding(false);
-            setIsAdded(true)
-            setTimeout(()=>{
-                setIsAdded(false);
-            },2000);
-        },1000)
+        }catch(error){
+            console.log(error);
+            setIsAdding(false);
+        }
+
+        //simulate API Call
+        // setIsAdding(true);
+        // setTimeout(()=>{
+        //     setIsAdding(false);
+        //     setIsAdded(true)
+        //     setTimeout(()=>{
+        //         setIsAdded(false);
+        //     },2000);
+        // },1000)
     };
     return (
         <div className="space-y-4">
