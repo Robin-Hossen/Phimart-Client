@@ -1,4 +1,5 @@
 import { FiBarChart2, FiPackage, FiPlusCircle, FiShoppingCart, FiStar, FiTag, FiUsers } from "react-icons/fi";
+
 import { Link } from "react-router";
 
 
@@ -10,7 +11,8 @@ const Sidebar = () => {
         {to:"/products/add",icon:FiPlusCircle,label:"Add Product"},
         {to:"/categories",icon:FiTag,label:"Categories"},
         {to:"/categories/add",icon:FiPlusCircle,label:"Add Categories"},
-        {to:"/orders",icon:FiShoppingCart,label:"Orders"},
+        {to:"dashboard/cart",icon:FiShoppingCart,label:"Cart"},
+        {to:"dashboard/orders",icon:FiShoppingCart,label:"Orders"},
         {to:"/reviews",icon:FiStar,label:"Reviews"},
         {to:"/users",icon:FiUsers,label:"Users"},
     ]
