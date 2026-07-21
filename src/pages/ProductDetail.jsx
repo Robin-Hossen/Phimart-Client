@@ -4,7 +4,7 @@ import ProductImageGallery from "../components/ProductDetails/ProductImageGaller
 import { FaArrowLeft } from "react-icons/fa";
 import { Suspense, useEffect, useState } from "react";
 import apiClient from "../services/api-client";
-import useCartContext from "../hooks/useCartContext";
+
 
 const ProductDetail = () => {
   const [product, setProduct] = useState(null);

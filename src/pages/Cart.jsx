@@ -18,15 +18,27 @@ const Cart = () => {
     },[cart]);
 
 
+if(loading) return <p>loading...</p>
+if (!localCart) return <p>No cart found</p>
 
     const handleUpdateQuantity=async (itemId,newQuantity)=>{
         const prevLocalCartCopy=localCart;//store a copy of localCart
-        setLocalCart((prevLocalCart)=>({
-            ...prevLocalCart,
-            items:prevLocalCart.items.map((item)=>
-            item.id ===itemId?{...item,quantity:newQuantity}:item),
-            total_price:prevLocalCart.items.reduce((sum,item)=>sum+item.total_price,0),
-        }));
+    
+        setLocalCart((prevLocalCart)=>{
+            const updatedItems=prevLocalCart.items.map((item)=>
+                item.id===itemId?{
+                    ...item ,
+                    quantity:newQuantity,
+                    total_price:item.product.price*newQuantity,
+                }:item
+            );
+
+            return {
+                ...prevLocalCart,
+                items:updatedItems,
+                total_price:updatedItems.reduce((sum,item)=>sum+item.total_price,0),
+            };
+        });
 
         try{
             await updateCartItemQuantity(itemId,newQuantity);
@@ -36,11 +48,17 @@ const Cart = () => {
         }
     };
 
+
     const handleRemoveItem=async(itemId)=>{
-        setLocalCart((prevLocalCart)=>({
-            ...prevLocalCart,
-            items:prevLocalCart.items.filter((item)=>item.id!=itemId),
-        }));
+        setLocalCart((prevLocalCart)=>{
+                const updatedItems=prevLocalCart.items.filter((item)=>item.id!=itemId);
+                return{
+                    ...prevLocalCart,
+                    items:updatedItems,
+                    total_price:updatedItems.reduce((sum,item)=>sum+item.total_price,0),
+                };
+            }
+        );
         try{
             await deleteCartItems(itemId);
         }catch(error){
@@ -48,8 +66,7 @@ const Cart = () => {
         }
     }
 
-    if(loading) return <p>loading...</p>
-    if (!localCart) return <p>No cart found</p>
+    
 
     return (
         <div className="container mx-auto px-4 py-8">
