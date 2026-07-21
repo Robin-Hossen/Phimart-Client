@@ -2,6 +2,7 @@
 import { Suspense, useEffect, useState } from "react";
 import useCartContext from "../hooks/useCartContext";
 import CartItemList from "../components/Cart/CartItemList";
+import CartSummary from "../components/Cart/CartSummary";
 
 
 const Cart = () => {
@@ -19,18 +20,19 @@ const Cart = () => {
 
 
     const handleUpdateQuantity=async (itemId,newQuantity)=>{
-        const preLocalCartCopy=localCart;//store a copy of localCart
-        setLocalCart((preLocalCart)=>({
-            ...preLocalCart,
-            items:preLocalCart.items.map((item)=>
-            item.id ==itemId?{...item,quantity:newQuantity}:item),
+        const prevLocalCartCopy=localCart;//store a copy of localCart
+        setLocalCart((prevLocalCart)=>({
+            ...prevLocalCart,
+            items:prevLocalCart.items.map((item)=>
+            item.id ===itemId?{...item,quantity:newQuantity}:item),
+            total_price:prevLocalCart.items.reduce((sum,item)=>sum+item.total_price,0),
         }));
 
         try{
             await updateCartItemQuantity(itemId,newQuantity);
         }catch(error){
             console.log(error);
-            setLocalCart(preLocalCartCopy);//Rollback to previous state if API fails
+            setLocalCart(prevLocalCartCopy);//Rollback to previous state if API fails
         }
     };
 
@@ -50,15 +52,17 @@ const Cart = () => {
     if (!localCart) return <p>No cart found</p>
 
     return (
-        <div className="flex justify-between">
-            <div >
-                <Suspense fallback={<p>loading...</p>}>
-                    <CartItemList items={localCart.items} handleUpdateQuantity={handleUpdateQuantity} handleRemoveItem={handleRemoveItem}/>
+        <div className="container mx-auto px-4 py-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div >
+                    <Suspense fallback={<p>loading...</p>}>
+                        <CartItemList items={localCart.items} handleUpdateQuantity={handleUpdateQuantity} handleRemoveItem={handleRemoveItem}/>
 
-                </Suspense>
-            </div>
-            <div>
-
+                    </Suspense>
+                </div>
+                <div>
+                    <CartSummary totalPrice={localCart.total_price} itemCount={localCart.items.length}/>
+                </div>
             </div>
         </div>
     );
