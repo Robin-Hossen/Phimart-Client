@@ -80,7 +80,7 @@ const useCart = () => {
    },[createOrGetCart]);
 
 
-    return {loading,cart,createOrGetCart,AddCartItems,updateCartItemQuantity,deleteCartItems};
+    return {loading,cart,cartId,createOrGetCart,AddCartItems,updateCartItemQuantity,deleteCartItems};
 };
 
 export default useCart;
