@@ -11,7 +11,8 @@ const useFetchProduct=(currentPage,priceRange,selectedCategory,searchQuery,sortO
     useEffect(()=>{
         const fetchProducts = async () => {
         setLoading(true);
-        const url=`/products/?price__gt=${priceRange[0]}&price__lt=${priceRange[1]}&page=${currentPage}&category_id=${selectedCategory}&search=${searchQuery}&ordering=${sortOrderByPrice}`;
+        const url=`/products/?category_id=${selectedCategory}&price__gt=${priceRange[0]}&price__lt=${priceRange[1]}&search=${searchQuery}&ordering=${sortOrderByPrice}&page=${currentPage}`;
+        //const url=`/products/?price__gt=${priceRange[0]}&price__lt=${priceRange[1]}&page=${currentPage}&category_id=${selectedCategory}&search=${searchQuery}&ordering=${sortOrderByPrice}`;
         try {
             const response = await apiClient.get(url);
             const data = await response.data;

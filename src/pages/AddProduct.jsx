@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import apiClient from "../services/api-client";
 import authApiClient from "../services/auth-api-client";
+import { CgFormatJustify } from "react-icons/cg";
 
 const AddProduct = () => {
   const {
@@ -13,6 +14,11 @@ const AddProduct = () => {
   const [categories, setCategories] = useState([]);
   const [productId,setProductId]=useState(null);
   const [previewImages,setPreviewImages]=useState([])
+  const [images,setImages]=useState([]);
+  const [loading,setLoading]=useState(false);
+
+
+
   // Fetch Categories
   useEffect(() => {
     apiClient.get("/categories/").then((res) => {
@@ -39,14 +45,33 @@ const AddProduct = () => {
     const handleImageChange=(e)=>{
         const files=Array.from(e.target.files);
         console.log(files);
+        setImages(files);
         setPreviewImages(files.map((file)=>URL.createObjectURL(file)));
     };
+
+    //Handle Image Upload
+    const handleUpload= async()=>{
+        if(!images.length)alert("Please select a image")
+        setLoading(true)
+        try {
+           for(const image of images){
+            const formData=new FormData();
+            formData.append("image",image);
+            console.log(formData);
+            await authApiClient.post(`/products/${productId}/images/`,formData);
+            setLoading(false)
+           }
+        } catch (error) {
+            console.log("error uploading image",error);
+        }    
+    }
+
 
   return (
     <div className="max-w-2xl mx-auto mt-10 p-6 bg-white shadow-lg rounded-lg">
       <h2 className="text-2xl font-semibold mb-4">Add New Product</h2>
     
-      { productId?(
+      { !productId?(
       <form onSubmit={handleSubmit(handleProductAdd)} className="space-y-4">
         <div>
           <label className="block text-sm font-medium">Product Name</label>
@@ -144,7 +169,9 @@ const AddProduct = () => {
                 </div>
             )}
             
-            <button className="btn btn-primary w-full mt-2">Upload Images</button>
+            <button onClick={handleUpload} className="btn btn-primary w-full mt-2 "disabled={loading}>
+                {loading ? "Uploading...":"Upload Images"}
+            </button>
         </div>
     )}
     </div>
