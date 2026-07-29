@@ -47,9 +47,6 @@ const AppRoutes = () => {
                 <Route path="payment/success"element={<PaymentSuccess/>}/>
                 <Route path="products/add" element={<AddProduct/>}/>
             </Route>
-
-
-        
         </Routes>
     );
 };
