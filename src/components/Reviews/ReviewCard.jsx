@@ -1,6 +1,6 @@
 import { FaStar } from "react-icons/fa6";
 
-const ReviewCard = ({review}) => {
+const ReviewCard = ({review,user}) => {
     return (
         <div className="card bg-base-100 shadow-md hover:shodow-lg transition-shadow border border-base-200 rounded-2xl overflow-hidden">
             <div className="card-body">
@@ -17,10 +17,12 @@ const ReviewCard = ({review}) => {
                         </div>
                     </div>
 
-                    <div className="flex gap-2">
-                        <button className="btn btn-sm btn-outline btn-primary">Edit</button>
-                        <button className="btn btn-sm btn-outline btn-error">Delete</button>
-                    </div>
+                    {user&& user.id == review.user.id &&(
+                        <div className="flex gap-2">
+                            <button className="btn btn-sm btn-outline btn-primary">Edit</button>
+                            <button className="btn btn-sm btn-outline btn-error">Delete</button>
+                        </div>
+                    )}
                 </div>
 
                 <div className="mt-4">

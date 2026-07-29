@@ -4,6 +4,7 @@ import authApiClient from "../../services/auth-api-client";
 import { useEffect, useState } from "react";
 import ReviewList from "./ReviewList";
 import apiClient from "../../services/api-client";
+import useAuthContext from "../../hooks/useAuthContext";
 
 
 
@@ -13,6 +14,7 @@ const ReviewSection = () => {
     const [reviews,setReviews]=useState([]);
     const [userCanReview,setUserCanReview]=useState(false);
     const [loading,setLoading]= useState(false)
+    const {user}=useAuthContext();
 
     const fetchReviews=async()=>{
         setLoading(true)
@@ -80,7 +82,7 @@ const ReviewSection = () => {
                     <p className="text-base-content/70">Be the first to review this product!</p>
                 </div>
             ):(
-                <ReviewList reviews={reviews} />
+                <ReviewList reviews={reviews} user={user}/>
             )}
             
 
