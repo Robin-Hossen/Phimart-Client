@@ -14,6 +14,8 @@ const ReviewSection = () => {
     const [reviews,setReviews]=useState([]);
     const [userCanReview,setUserCanReview]=useState(false);
     const [loading,setLoading]= useState(false)
+    const [editReview,setEditReview]=useState({ratings:0,comment:""});
+    const [editingId,setEditingId]=useState(null)
     const {user}=useAuthContext();
 
     const fetchReviews=async()=>{
@@ -82,7 +84,14 @@ const ReviewSection = () => {
                     <p className="text-base-content/70">Be the first to review this product!</p>
                 </div>
             ):(
-                <ReviewList reviews={reviews} user={user}/>
+                <ReviewList 
+                    reviews={reviews} 
+                    user={user} 
+                    editReview={editReview} 
+                    setEditReview={setEditReview}
+                    editingId={editingId}
+                    setEditingId={setEditingId}
+                />
             )}
             
 
