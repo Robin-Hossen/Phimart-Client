@@ -60,6 +60,15 @@ const ReviewSection = () => {
         } catch (error) {
             console.log("Error handle Update Review",error);
         }
+    };
+
+    const handleDeleteReview=async(reviewId)=>{
+        try {
+            await authApiClient.delete(`/products/${productId}/reviews/${reviewId}/`);
+            fetchReviews();
+        } catch (error) {
+            console.log(error);
+        }
     }
     useEffect(()=>{
         checkUserPermission();
@@ -102,6 +111,7 @@ const ReviewSection = () => {
                     editingId={editingId}
                     setEditingId={setEditingId}
                     handleUpdateReview={handleUpdateReview}
+                    handleDeleteReview={handleDeleteReview}
                 />
             )}
             

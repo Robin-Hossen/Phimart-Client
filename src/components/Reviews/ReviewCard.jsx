@@ -1,7 +1,15 @@
 import { FaStar } from "react-icons/fa6";
 import EditReviewForm from "./EditReviewForm";
 
-const ReviewCard = ({review,user,editReview,setEditReview,onEditClick,isEditing,onCancelEdit,onSaveEDit}) => {
+const ReviewCard = ({review,user,
+                    editReview,
+                    setEditReview,
+                    onEditClick,
+                    isEditing,
+                    onCancelEdit,
+                    onSaveEDit,
+                    onDeleteClick,
+                }) => {
     return (
         <div className="card bg-base-100 shadow-md hover:shodow-lg transition-shadow border border-base-200 rounded-2xl overflow-hidden">
             <div className="card-body">
@@ -21,7 +29,7 @@ const ReviewCard = ({review,user,editReview,setEditReview,onEditClick,isEditing,
                     {user&& user.id === review.user.id &&(
                         <div className="flex gap-2">
                             <button onClick={onEditClick} className="btn btn-sm btn-outline btn-primary">Edit</button>
-                            <button className="btn btn-sm btn-outline btn-error">Delete</button>
+                            <button onClick={onDeleteClick} className="btn btn-sm btn-outline btn-error">Delete</button>
                         </div>
                     )}
                 </div>
