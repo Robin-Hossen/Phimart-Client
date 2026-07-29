@@ -1,7 +1,7 @@
 import StarRating from "./StarRating";
 
 
-const EditReviewForm = ({editReview ,setEditReview,onCancelEdit}) => {
+const EditReviewForm = ({editReview ,setEditReview,onCancelEdit,onSave}) => {
     console.log(editReview);
     return (
         <div className="mt-4 space-y-4 bg-base-200 p-4 rounded-lg">
@@ -17,7 +17,7 @@ const EditReviewForm = ({editReview ,setEditReview,onCancelEdit}) => {
                     className="textarea textarea-bordered w-full min-h-[100px]"/>
             </div>
             <div>
-                <button className="btn btn-sm btn-success">Save Changes</button>
+                <button onClick={onSave} className="btn btn-sm btn-success">Save Changes</button>
                 <button onClick={onCancelEdit} className="btn btn-sm btn-ghost">Cancel</button>
             </div>
         </div>

@@ -50,6 +50,16 @@ const ReviewSection = () => {
         } catch (error) {
             console.log("Error chek user permission for give review",error);
         }
+    };
+
+    const handleUpdateReview=async(reviewId)=>{
+        try {
+            await authApiClient.put(`/products/${productId}/reviews/${reviewId}/`,editReview);
+            setEditingId(null);
+            fetchReviews();
+        } catch (error) {
+            console.log("Error handle Update Review",error);
+        }
     }
     useEffect(()=>{
         checkUserPermission();
@@ -91,6 +101,7 @@ const ReviewSection = () => {
                     setEditReview={setEditReview}
                     editingId={editingId}
                     setEditingId={setEditingId}
+                    handleUpdateReview={handleUpdateReview}
                 />
             )}
             

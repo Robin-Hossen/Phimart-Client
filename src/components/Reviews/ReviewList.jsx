@@ -1,7 +1,7 @@
 import ReviewCard from "./ReviewCard";
 
 
-const ReviewList = ({reviews,user,editReview,setEditReview,editingId,setEditingId}) => {
+const ReviewList = ({reviews,user,editReview,setEditReview,editingId,setEditingId,handleUpdateReview}) => {
     return reviews.map((review)=>(
             <ReviewCard key={review.id} 
                 review={review} 
@@ -17,6 +17,7 @@ const ReviewList = ({reviews,user,editReview,setEditReview,editingId,setEditingI
                     });
                 }}
                 onCancelEdit={()=>setEditingId(null)}
+                onSaveEDit={handleUpdateReview}
             />
         ));
             
