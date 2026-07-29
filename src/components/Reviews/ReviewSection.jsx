@@ -12,21 +12,25 @@ const ReviewSection = () => {
     const { productId } = useParams();
     const [reviews,setReviews]=useState([]);
     const [userCanReview,setUserCanReview]=useState(false);
+    const [loading,setLoading]= useState(false)
 
     const fetchReviews=async()=>{
+        setLoading(true)
         try {
             const res=await apiClient.get(`/products/${productId}/reviews/`);
             console.log(res.data);
             setReviews(res.data);
         } catch (error) {
             console.log("Error fetching reviews",error);
+        }finally{
+            setLoading(false);
         }
     }
 
     const onSubmit=async(data)=>{
         console.log(data);
         try {
-            const res=await authApiClient.post(`/products/${productId}/reviews/`,data);
+            await authApiClient.post(`/products/${productId}/reviews/`,data);
             fetchReviews();
         } catch (error) {
             console.log("Error submitting review",error);
@@ -51,7 +55,7 @@ const ReviewSection = () => {
         <div className="space-y-8 mt-10 max-w-5xl mx-auto px-4">
             <div className="flex items-center justify-between">
                 <h2 className="text-2xl font-bold">Customer Reviews</h2>
-                <div className="badge badge-lg">1 Review</div>
+                <div className="badge badge-lg">{reviews.length} {reviews.length===1?"Review":"Reviews"}</div>
             </div>
 
             {userCanReview &&(
@@ -64,12 +68,21 @@ const ReviewSection = () => {
             )}
 
             <div className="divider"></div>
-            <div className="text-center py-8">
-                <div className="text-5xl mb-4">📝</div>
-                <h3 className="text-xl font-semibold mb-2">No Reviews Yet</h3>
-                <p className="text-base-content/70">Be the first to review this product!</p>
-            </div>
-            <ReviewList reviews={reviews} />
+
+            {loading?(
+                <div className="flax justify-center py-8">
+                    <span className="loading loading-spinner loading-lg text-primary"></span>
+                </div>
+            ):reviews.length===0? (
+                <div className="text-center py-8">
+                    <div className="text-5xl mb-4">📝</div>
+                    <h3 className="text-xl font-semibold mb-2">No Reviews Yet</h3>
+                    <p className="text-base-content/70">Be the first to review this product!</p>
+                </div>
+            ):(
+                <ReviewList reviews={reviews} />
+            )}
+            
 
         </div>
     );
